@@ -52,4 +52,22 @@ live Oracle database.
 | Cursor | Loops through accounts to build the daily summary |
 | Package | Groups the fraud rules and risk functions together |
 | Exception handling | Handles missing accounts and invalid amounts |
+## Phase I – Business Process Modeling
+
+### Project Overview
+[Briefly explain what your credit card fraud detection project does.]
+
+### Business Process
+[Briefly describe how a card transaction is checked and how suspicious transactions are handled.]
+
+### Modeling Tool
+[Write the tool you used to create your business process diagram.]
+
+### Business Process Diagram
+[Paste the published link to your diagram here.]
+
+### Business Process Explanation
+[Link to your explanation PDF in the repository.]
+
+[Business Process Explanation](docs/business_process/business_process_explanation.pdf)
 
