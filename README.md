@@ -23,7 +23,7 @@ using rules enforced in PL/SQL.
 
 ## Data Source
 - **Dataset:** Credit Card Fraud Detection, Kaggle
-- **Link:** [https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud]
+- **Link:** //www.kaggle.com/datasets/kartik2112/fraud-detection
 - **License:** [http://opendatacommons.org/licenses/dbcl/1.0/]
 - **Size:** about 285,000 transactions
 - **Note:** The dataset is anonymized. No personal information is used or stored.
