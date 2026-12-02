@@ -11,7 +11,7 @@
 | Licence | CC0: Public Domain *(check the licence shown on the Kaggle page when you download, and correct this line if it differs)* |
 | File used | `data/raw/fraudTest.csv` (the download also contains `fraudTrain.csv`, which is not used) |
 | Format | CSV, comma-separated, header row, UTF-8, values containing commas are quoted |
-| Date collected | YYYY-MM-DD *(the day you downloaded it)* |
+| Date collected | 2026-11-15 *(the day you downloaded it)* |
 
 The raw file is stored exactly as downloaded and is never edited. All cleaning happens in Phase IV.
 
