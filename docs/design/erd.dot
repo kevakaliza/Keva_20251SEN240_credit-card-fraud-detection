@@ -1,126 +1,45 @@
-// Logical ERD, crow's-foot notation. Render: dot -Tpng -Gdpi=150 erd.dot -o erd.png
+// Keva - Credit Card Fraud Detection - Final ERD (Phase IV). Render: dot -Tpng -Gdpi=150 erd.dot -o erd.png
 digraph ERD {
-  graph [rankdir=LR, splines=polyline, nodesep=0.6, ranksep=1.1, fontname="Helvetica", pad=0.4,
-         label=<<B>Credit Card Fraud Detection: Logical ERD (3NF)</B><BR/><FONT POINT-SIZE="10">Crow's-foot notation · PK = primary key · FK = foreign key · U = unique · * = required · data types added in Phase IV</FONT>>,
+  graph [rankdir=LR, splines=polyline, nodesep=0.45, ranksep=1.0, fontname="Helvetica", pad=0.4,
+         label=<<B>Credit Card Fraud Detection: Final ERD (Oracle, 3NF)</B><BR/><FONT POINT-SIZE="10">PDB tue_20251sen240_keva_fraud_db · schema keva_admin · tables in FRAUD_DATA, indexes in FRAUD_IDX</FONT>>,
          labelloc=t, fontsize=16];
-  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
-  edge  [dir=both, arrowsize=1.1, penwidth=1.2, color="#333333", fontname="Helvetica", fontsize=9];
+  node [shape=plaintext, fontname="Helvetica", fontsize=9];
+  edge [dir=both, arrowsize=1.0, penwidth=1.2, color="#333333", fontname="Helvetica", fontsize=9];
+  CITIES [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>CITIES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">city_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ</B></TD><TD ALIGN="LEFT">city_name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(80)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">state_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">population</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>UQ (city_name, state_code)</I></TD></TR></TABLE>>];
+  ZIP_CODES [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>ZIP_CODES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK, CK</B></TD><TD ALIGN="LEFT">zip_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(5)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">city_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">latitude *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(9,6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">longitude *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(9,6)</FONT></TD></TR></TABLE>>];
+  ACCOUNTS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>ACCOUNTS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">account_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">card_hash *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(16)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">card_last4 *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(4)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">gender *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(1)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">birth_year</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(4)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">zip_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(5)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">created_at *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">DATE</FONT></TD></TR></TABLE>>];
+  MERCHANT_CATEGORIES [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>MERCHANT_CATEGORIES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">category_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">category_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30)</FONT></TD></TR></TABLE>>];
+  MERCHANTS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#2F5D8A"><TR><TD COLSPAN="3" BGCOLOR="#2F5D8A"><FONT COLOR="white"><B>MERCHANTS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">merchant_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">merchant_name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(100)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, FK</B></TD><TD ALIGN="LEFT">category_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>UQ (merchant_name, category_id)</I></TD></TR></TABLE>>];
+  TRANSACTIONS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#8A2F2F"><TR><TD COLSPAN="3" BGCOLOR="#8A2F2F"><FONT COLOR="white"><B>TRANSACTIONS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">transaction_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">trans_num *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(32)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">account_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">merchant_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">trans_datetime *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">DATE</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">amount *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10,2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">merch_lat</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(9,6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">merch_long</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(9,6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK, DF</B></TD><TD ALIGN="LEFT">is_fraud *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(1)</FONT></TD></TR></TABLE>>];
+  FRAUD_RULES [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5A5A5A"><TR><TD COLSPAN="3" BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>FRAUD_RULES</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">rule_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, CK</B></TD><TD ALIGN="LEFT">rule_code *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30)</FONT></TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">rule_name *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(100)</FONT></TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(400)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">threshold_value</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10,2)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">risk_weight *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(3)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK, DF</B></TD><TD ALIGN="LEFT">is_active *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">CHAR(1)</FONT></TD></TR></TABLE>>];
+  FRAUD_FLAGS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5A5A5A"><TR><TD COLSPAN="3" BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>FRAUD_FLAGS</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">flag_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, FK</B></TD><TD ALIGN="LEFT">transaction_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>UQ, FK</B></TD><TD ALIGN="LEFT">rule_id</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">flag_reason *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(200)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK, DF</B></TD><TD ALIGN="LEFT">flag_status *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">flagged_at *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">DATE</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">reviewed_at</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">DATE</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">reviewed_by</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(30)</FONT></TD></TR><TR><TD COLSPAN="3" ALIGN="LEFT" BGCOLOR="#F3F3F3"><I>Junction table · UQ (transaction_id, rule_id)</I></TD></TR></TABLE>>];
+  AUDIT_LOG [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" COLOR="#5A5A5A"><TR><TD COLSPAN="3" BGCOLOR="#5A5A5A"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">audit_id *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">flag_id * (no FK)</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">NUMBER(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">action *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(6)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">old_status</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>CK</B></TD><TD ALIGN="LEFT">new_status</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(10)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">changed_by *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">VARCHAR2(128)</FONT></TD></TR><TR><TD ALIGN="LEFT"><B>DF</B></TD><TD ALIGN="LEFT">changed_at *</TD><TD ALIGN="LEFT"><FONT COLOR="#555555">TIMESTAMP</FONT></TD></TR></TABLE>>];
 
-  CITIES [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A" ALIGN="CENTER"><FONT COLOR="white"><B>CITIES</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  city_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">city_name * (U with state)</TD></TR>
-    <TR><TD ALIGN="LEFT">state_code * (U with name)</TD></TR>
-    <TR><TD ALIGN="LEFT">population</TD></TR>
-  </TABLE>>];
-
-  ZIP_CODES [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A" ALIGN="CENTER"><FONT COLOR="white"><B>ZIP_CODES</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  zip_code *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  city_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">latitude *</TD></TR>
-    <TR><TD ALIGN="LEFT">longitude *</TD></TR>
-  </TABLE>>];
-
-  ACCOUNTS [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A" ALIGN="CENTER"><FONT COLOR="white"><B>ACCOUNTS</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  account_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">card_hash * U</TD></TR>
-    <TR><TD ALIGN="LEFT">card_last4 *</TD></TR>
-    <TR><TD ALIGN="LEFT">gender *</TD></TR>
-    <TR><TD ALIGN="LEFT">birth_year</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  zip_code *</TD></TR>
-  </TABLE>>];
-
-  MERCHANT_CATEGORIES [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A" ALIGN="CENTER"><FONT COLOR="white"><B>MERCHANT_CATEGORIES</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  category_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">category_code * U</TD></TR>
-  </TABLE>>];
-
-  MERCHANTS [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5D8A">
-    <TR><TD BGCOLOR="#2F5D8A" ALIGN="CENTER"><FONT COLOR="white"><B>MERCHANTS</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  merchant_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">merchant_name * (U with category)</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  category_id * (U with name)</TD></TR>
-  </TABLE>>];
-
-  TRANSACTIONS [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#8A2F2F">
-    <TR><TD BGCOLOR="#8A2F2F" ALIGN="CENTER"><FONT COLOR="white"><B>TRANSACTIONS</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  transaction_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">trans_num * U</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  account_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  merchant_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">trans_datetime *</TD></TR>
-    <TR><TD ALIGN="LEFT">amount *</TD></TR>
-    <TR><TD ALIGN="LEFT">merch_lat</TD></TR>
-    <TR><TD ALIGN="LEFT">merch_long</TD></TR>
-    <TR><TD ALIGN="LEFT">is_fraud *</TD></TR>
-  </TABLE>>];
-
-  FRAUD_RULES [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#5A5A5A">
-    <TR><TD BGCOLOR="#5A5A5A" ALIGN="CENTER"><FONT COLOR="white"><B>FRAUD_RULES</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  rule_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">rule_code * U</TD></TR>
-    <TR><TD ALIGN="LEFT">rule_name *</TD></TR>
-    <TR><TD ALIGN="LEFT">description</TD></TR>
-    <TR><TD ALIGN="LEFT">threshold_value</TD></TR>
-    <TR><TD ALIGN="LEFT">risk_weight *</TD></TR>
-    <TR><TD ALIGN="LEFT">is_active *</TD></TR>
-  </TABLE>>];
-
-  FRAUD_FLAGS [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#5A5A5A">
-    <TR><TD BGCOLOR="#5A5A5A" ALIGN="CENTER"><FONT COLOR="white"><B>FRAUD_FLAGS</B> (junction)</FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  flag_id *</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  transaction_id * (U with rule_id)</TD></TR>
-    <TR><TD ALIGN="LEFT"><B>FK</B>  rule_id * (U with transaction_id)</TD></TR>
-    <TR><TD ALIGN="LEFT">flag_reason *</TD></TR>
-    <TR><TD ALIGN="LEFT">flag_status *</TD></TR>
-    <TR><TD ALIGN="LEFT">flagged_at *</TD></TR>
-    <TR><TD ALIGN="LEFT">reviewed_at</TD></TR>
-    <TR><TD ALIGN="LEFT">reviewed_by</TD></TR>
-  </TABLE>>];
-
-  AUDIT_LOG [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#5A5A5A">
-    <TR><TD BGCOLOR="#5A5A5A" ALIGN="CENTER"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR>
-    <TR><TD ALIGN="LEFT"><B>PK</B>  audit_id *</TD></TR>
-    <TR><TD ALIGN="LEFT">flag_id * (not enforced)</TD></TR>
-    <TR><TD ALIGN="LEFT">action *</TD></TR>
-    <TR><TD ALIGN="LEFT">old_status</TD></TR>
-    <TR><TD ALIGN="LEFT">new_status</TD></TR>
-    <TR><TD ALIGN="LEFT">changed_by *</TD></TR>
-    <TR><TD ALIGN="LEFT">changed_at *</TD></TR>
-  </TABLE>>];
-
-  // parent ||——o< child  : exactly one parent, zero or many children
-  CITIES              -> ZIP_CODES    [arrowtail=teetee, arrowhead=crowodot, label="contains"];
-  ZIP_CODES           -> ACCOUNTS     [arrowtail=teetee, arrowhead=crowodot, label="home of"];
-  ACCOUNTS            -> TRANSACTIONS [arrowtail=teetee, arrowhead=crowodot, label="makes"];
-  MERCHANT_CATEGORIES -> MERCHANTS    [arrowtail=teetee, arrowhead=crowodot, label="classifies"];
-  MERCHANTS           -> TRANSACTIONS [arrowtail=teetee, arrowhead=crowodot, label="receives"];
-  TRANSACTIONS        -> FRAUD_FLAGS  [arrowtail=teetee, arrowhead=crowodot, label="flagged by"];
-  FRAUD_RULES         -> FRAUD_FLAGS  [arrowtail=teetee, arrowhead=crowodot, label="raises"];
-  FRAUD_FLAGS         -> AUDIT_LOG    [arrowtail=teetee, arrowhead=crowtee, style=dashed, label="logged in (no FK)"];
+  CITIES              -> ZIP_CODES    [arrowtail=teetee, arrowhead=crowodot, label="contains\nNO ACTION"];
+  ZIP_CODES           -> ACCOUNTS     [arrowtail=teetee, arrowhead=crowodot, label="home of\nNO ACTION"];
+  ACCOUNTS            -> TRANSACTIONS [arrowtail=teetee, arrowhead=crowodot, label="makes\nNO ACTION"];
+  MERCHANT_CATEGORIES -> MERCHANTS    [arrowtail=teetee, arrowhead=crowodot, label="classifies\nNO ACTION"];
+  MERCHANTS           -> TRANSACTIONS [arrowtail=teetee, arrowhead=crowodot, label="receives\nNO ACTION"];
+  TRANSACTIONS        -> FRAUD_FLAGS  [arrowtail=teetee, arrowhead=crowodot, label="flagged by\nON DELETE CASCADE"];
+  FRAUD_RULES         -> FRAUD_FLAGS  [arrowtail=teeodot, arrowhead=crowodot, label="raises\nON DELETE SET NULL"];
+  FRAUD_FLAGS         -> AUDIT_LOG    [arrowtail=teetee, arrowhead=crowodot, style=dashed, label="logged in\n(no FK)"];
 
   { rank=same; CITIES; MERCHANT_CATEGORIES; }
   { rank=same; ZIP_CODES; MERCHANTS; }
-  { rank=same; FRAUD_RULES; TRANSACTIONS; }
+  { rank=same; ACCOUNTS; FRAUD_RULES; }
 
   legend [label=<
-  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#999999">
-    <TR><TD ALIGN="LEFT"><B>Notation</B></TD></TR>
-    <TR><TD ALIGN="LEFT">|| at the parent: exactly one (mandatory)</TD></TR>
-    <TR><TD ALIGN="LEFT">o&lt; at the child: zero or many</TD></TR>
-    <TR><TD ALIGN="LEFT">|&lt; at the child: one or many</TD></TR>
-    <TR><TD ALIGN="LEFT">dashed line: logical link, no FK constraint</TD></TR>
+  <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" COLOR="#999999">
+    <TR><TD COLSPAN="2" ALIGN="LEFT"><B>Notation</B></TD></TR>
+    <TR><TD ALIGN="LEFT">PK / FK</TD><TD ALIGN="LEFT">Primary key / foreign key</TD></TR>
+    <TR><TD ALIGN="LEFT">UQ</TD><TD ALIGN="LEFT">Unique constraint</TD></TR>
+    <TR><TD ALIGN="LEFT">CK</TD><TD ALIGN="LEFT">Check constraint</TD></TR>
+    <TR><TD ALIGN="LEFT">DF</TD><TD ALIGN="LEFT">DEFAULT value</TD></TR>
+    <TR><TD ALIGN="LEFT">*</TD><TD ALIGN="LEFT">NOT NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">||</TD><TD ALIGN="LEFT">Exactly one (mandatory)</TD></TR>
+    <TR><TD ALIGN="LEFT">|o</TD><TD ALIGN="LEFT">Zero or one (optional)</TD></TR>
+    <TR><TD ALIGN="LEFT">o&lt;</TD><TD ALIGN="LEFT">Zero or many (optional)</TD></TR>
+    <TR><TD ALIGN="LEFT">Edge label</TD><TD ALIGN="LEFT">Relationship and delete rule</TD></TR>
+    <TR><TD ALIGN="LEFT">dashed</TD><TD ALIGN="LEFT">Logical link, no FK</TD></TR>
   </TABLE>>];
 }
