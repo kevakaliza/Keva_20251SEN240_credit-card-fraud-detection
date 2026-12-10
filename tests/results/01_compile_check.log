@@ -1,0 +1,65 @@
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 17:54:53                                                                                                                                       
+=== Every Phase V object and its status (expect VALID)
+
+OBJECT_NAME              OBJECT_TYPE   STATUS   LAST_DDL                                                                                                                                                
+------------------------ ------------- -------- -------------------                                                                                                                                     
+FN_ACCOUNT_AVG_AMOUNT    FUNCTION      VALID    2026-12-10 17:39:05                                                                                                                                     
+FN_ACCOUNT_RISK_SCORE    FUNCTION      VALID    2026-12-10 17:39:05                                                                                                                                     
+FN_GET_RULE_ID           FUNCTION      VALID    2026-12-10 17:39:05                                                                                                                                     
+FN_IS_AMOUNT_UNUSUAL     FUNCTION      VALID    2026-12-10 17:39:05                                                                                                                                     
+FN_RULE_MATCHES          FUNCTION      VALID    2026-12-10 17:39:05                                                                                                                                     
+FRAUD_CONST_PKG          PACKAGE       VALID    2026-12-10 17:39:04                                                                                                                                     
+FRAUD_PKG                PACKAGE       VALID    2026-12-10 17:39:06                                                                                                                                     
+FRAUD_PKG                PACKAGE BODY  VALID    2026-12-10 17:39:06                                                                                                                                     
+PR_APPLY_RULES           PROCEDURE     VALID    2026-12-10 17:39:05                                                                                                                                     
+PR_RECORD_FLAG           PROCEDURE     VALID    2026-12-10 17:39:05                                                                                                                                     
+PR_REVIEW_FLAG           PROCEDURE     VALID    2026-12-10 17:39:05                                                                                                                                     
+=== Compile errors in the schema (expect 0) and objects that are not VALID (expect 0)
+
+COMPILE_ERRORS INVALID_OBJECTS                                                                                                                                                                          
+-------------- ---------------                                                                                                                                                                          
+             0               0                                                                                                                                                                          
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 17:57:09                                                                                                                                       
+=== Parameters of the procedures and of the public package subprograms
+
+SUBPROGRAM                         ARGUMENT_NAME      IN_OUT  DATA_TYPE                                                                                                                                 
+---------------------------------- ------------------ ------- --------------                                                                                                                            
+PR_APPLY_RULES                     P_TRANSACTION_ID   IN      NUMBER                                                                                                                                    
+PR_APPLY_RULES                     P_FLAGS_RAISED     IN/OUT  BINARY_INTEGER                                                                                                                            
+PR_RECORD_FLAG                     P_TRANSACTION_ID   IN      NUMBER                                                                                                                                    
+PR_RECORD_FLAG                     P_RULE_CODE        IN      VARCHAR2                                                                                                                                  
+PR_RECORD_FLAG                     P_FLAG_REASON      IN      VARCHAR2                                                                                                                                  
+PR_RECORD_FLAG                     P_FLAG_ID          OUT     NUMBER                                                                                                                                    
+PR_REVIEW_FLAG                     P_FLAG_ID          IN      NUMBER                                                                                                                                    
+PR_REVIEW_FLAG                     P_NEW_STATUS       IN      VARCHAR2                                                                                                                                  
+PR_REVIEW_FLAG                     P_REVIEWED_BY      IN      VARCHAR2                                                                                                                                  
+PR_REVIEW_FLAG                     P_OLD_STATUS       OUT     VARCHAR2                                                                                                                                  
+FRAUD_PKG.ACCOUNT_RISK_BAND                           OUT     VARCHAR2                                                                                                                                  
+FRAUD_PKG.ACCOUNT_RISK_BAND        P_ACCOUNT_ID       IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_TRANS_NUM        IN      CHAR                                                                                                                                      
+FRAUD_PKG.REGISTER_TRANSACTION     P_ACCOUNT_ID       IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_MERCHANT_ID      IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_TRANS_DATETIME   IN      DATE                                                                                                                                      
+FRAUD_PKG.REGISTER_TRANSACTION     P_AMOUNT           IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_TRANSACTION_ID   OUT     NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_FLAGS_RAISED     OUT     BINARY_INTEGER                                                                                                                            
+FRAUD_PKG.REGISTER_TRANSACTION     P_MERCH_LAT        IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REGISTER_TRANSACTION     P_MERCH_LONG       IN      NUMBER                                                                                                                                    
+FRAUD_PKG.REVIEW_FLAGS             P_FLAG_IDS         IN      VARRAY                                                                                                                                    
+FRAUD_PKG.REVIEW_FLAGS             P_NEW_STATUS       IN      VARCHAR2                                                                                                                                  
+FRAUD_PKG.REVIEW_FLAGS             P_REVIEWED_BY      IN      VARCHAR2                                                                                                                                  
+FRAUD_PKG.REVIEW_FLAGS             P_REVIEWED_COUNT   OUT     BINARY_INTEGER                                                                                                                            
+FRAUD_PKG.RUN_DAILY_SCAN           P_SCAN_DAY         IN      DATE                                                                                                                                      
+FRAUD_PKG.RUN_DAILY_SCAN           P_FLAGS_RAISED     OUT     BINARY_INTEGER                                                                                                                            
+Screenshot now (Win+PrtScn), then press Enter ...
+

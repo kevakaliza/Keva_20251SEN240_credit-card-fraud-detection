@@ -1,0 +1,93 @@
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:03:55                                                                                                                                       
+=== fn_get_rule_id  (LOOKUP: rule code -> rule id)                                                                                                                                                      
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+F01  NORMAL  fn_get_rule_id('HIGH_AMOUNT')                 1               1               PASS                                                                                                         
+F02  EDGE    lower case + spaces ' large_amount '          2               2               PASS                                                                                                         
+F03  EDGE    switched-off rule FAR_FROM_HOME is found      4               4               PASS                                                                                                         
+F04  INVALID rule code that does not exist                 ORA-20002       ORA-20002       PASS                                                                                                         
+             -> ORA-20002: Fraud rule NO_SUCH_RULE does not exist.                                                                                                                                      
+F05  INVALID rule code NULL                                ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: A rule code is required (for example HIGH_AMOUNT).                                                                                                                           
+--- 5 tests: 5 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:06:53                                                                                                                                       
+=== fn_account_avg_amount  (CALCULATION: average payment of a card)                                                                                                                                     
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+F06  NORMAL  account 1 (busiest card)                      61.89           61.89           PASS                                                                                                         
+F07  NORMAL  last account 924                              686.81          686.81          PASS                                                                                                         
+F08  EDGE    new account, no payments yet -> 0             0               0               PASS                                                                                                         
+F09  INVALID account 999999 does not exist                 ORA-20008       ORA-20008       PASS                                                                                                         
+             -> ORA-20008: Account 999999 does not exist.                                                                                                                                               
+F10  INVALID account id NULL                               ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: An account id is required.                                                                                                                                                   
+--- 5 tests: 5 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:07:40                                                                                                                                       
+=== fn_rule_matches  (VALIDATION: does a payment break a rule?)                                                                                                                                         
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+F11  NORMAL  LARGE_AMOUNT: threshold + 0.01                Y               Y               PASS                                                                                                         
+F12  EDGE    LARGE_AMOUNT: exactly the threshold           N               N               PASS                                                                                                         
+F13  NORMAL  NIGHT_ONLINE: shopping_net at 02:30           Y               Y               PASS                                                                                                         
+F14  EDGE    NIGHT_ONLINE: shopping_net at 04:59           Y               Y               PASS                                                                                                         
+F15  EDGE    NIGHT_ONLINE: shopping_net at 05:00           N               N               PASS                                                                                                         
+F16  EDGE    NIGHT_ONLINE: grocery_pos (shop) 02:30        N               N               PASS                                                                                                         
+F17  NORMAL  HIGH_AMOUNT: avg 100, factor x 100 + 0.01     Y               Y               PASS                                                                                                         
+F18  EDGE    HIGH_AMOUNT: exactly factor x average         N               N               PASS                                                                                                         
+F19  EDGE    HIGH_AMOUNT: no history (average 0)           N               N               PASS                                                                                                         
+F20  INVALID rule with no check programmed                 ORA-20002       ORA-20002       PASS                                                                                                         
+             -> ORA-20002: No check is programmed for rule UNKNOWN_RULE.                                                                                                                                
+F21  INVALID amount -5                                     ORA-20007       ORA-20007       PASS                                                                                                         
+             -> ORA-20007: The payment amount must be greater than 0 (got -5).                                                                                                                          
+--- 11 tests: 11 passed, 0 failed                                                                                                                                                                       
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:09:04                                                                                                                                       
+=== fn_is_amount_unusual  (VALIDATION: unusual for this card? avg of account 1 = 61.89, factor 3)                                                                                                       
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+F22  NORMAL  account 1, factor x avg + 0.01                Y               Y               PASS                                                                                                         
+F23  NORMAL  account 1, amount 1.00                        N               N               PASS                                                                                                         
+F24  EDGE    account 1, exactly factor x avg               N               N               PASS                                                                                                         
+F25  EDGE    new account (no history), 5000                N               N               PASS                                                                                                         
+F26  INVALID amount 0                                      ORA-20007       ORA-20007       PASS                                                                                                         
+             -> ORA-20007: The amount to check must be greater than 0 (got 0).                                                                                                                          
+F27  INVALID account 999999 does not exist                 ORA-20008       ORA-20008       PASS                                                                                                         
+             -> ORA-20008: Account 999999 does not exist.                                                                                                                                               
+--- 6 tests: 6 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:11:14                                                                                                                                       
+=== fn_account_risk_score  (CALCULATION: risk points per payment)                                                                                                                                       
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+F28  NORMAL  account 1                                     .78             .78             PASS                                                                                                         
+F29  EDGE    acct 1 after a flag is DISMISSED              .72             .72             PASS                                                                                                         
+F30  EDGE    score went down (.78 -> .72)                  LOWER           LOWER           PASS                                                                                                         
+F31  EDGE    new account: 0 payments (ZERO_DIVIDE)         0               0               PASS                                                                                                         
+F32  INVALID account 999999 does not exist                 ORA-20008       ORA-20008       PASS                                                                                                         
+             -> ORA-20008: Account 999999 does not exist.                                                                                                                                               
+F33  INVALID account id NULL                               ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: An account id is required.                                                                                                                                                   
+--- 6 tests: 6 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+

@@ -1,0 +1,97 @@
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:45:09                                                                                                                                       
+=== Analysis 1 (RANK): the merchant with the most fraud in each category
+
+CATEGORY_CODE   MERCHANT_NAME                      PAYMENTS FRAUD_CASES FRAUD_PCT RANK_IN_CATEGORY OVERALL_RANK                                                                                         
+--------------- ---------------------------------- -------- ----------- --------- ---------------- ------------                                                                                         
+shopping_net    Lemke-Gutmann                           837          18      2.15                1            1                                                                                         
+shopping_net    Mosciski, Ziemann and Farrell           870          18      2.07                1            1                                                                                         
+shopping_net    Romaguera, Cruickshank and Greenho      828          18      2.17                1            1                                                                                         
+                lt                                                                                                                                                                                      
+                                                                                                                                                                                                        
+grocery_pos     Schultz, Simonis and Little             989          17      1.72                1            2                                                                                         
+misc_net        Bednar Group                            540          10      1.85                1            8                                                                                         
+misc_net        Rodriguez, Yost and Jenkins             501          10      2.00                1            8                                                                                         
+misc_net        Kris-Weimann                            528          10      1.89                1            8                                                                                         
+misc_net        Klocko LLC                              574          10      1.74                1            8                                                                                         
+shopping_pos    Swaniawski, Lowe and Robel            1,054          10      0.95                1            8                                                                                         
+gas_transport   Parisian and Sons                     1,202           9      0.75                1            9                                                                                         
+home            Schiller, Blanda and Johnson          1,066           6      0.56                1           12                                                                                         
+entertainment   Wilkinson Ltd                           817           5      0.61                1           13                                                                                         
+kids_pets       Hilpert-Conroy                        1,053           5      0.47                1           13                                                                                         
+misc_pos        Gutmann-Upton                           664           5      0.75                1           13                                                                                         
+food_dining     Bahringer, Osinski and Block            848           4      0.47                1           14                                                                                         
+health_fitness  Ziemann-Waters                          743           4      0.54                1           14                                                                                         
+personal_care   Erdman-Schaden                          786           4      0.51                1           14                                                                                         
+personal_care   Homenick LLC                            787           4      0.51                1           14                                                                                         
+grocery_net     Harris, Gusikowski and Heaney           397           3      0.76                1           15                                                                                         
+grocery_net     Swift, Bradtke and Marquardt            380           3      0.79                1           15                                                                                         
+travel          Larson, Quitzon and Spencer             334           3      0.90                1           15                                                                                         
+travel          Kovacek Ltd                             345           3      0.87                1           15                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:47:25                                                                                                                                       
+=== Analysis 2 (LAG): time since the card's previous payment vs fraud
+
+GAP_BAND           PAYMENTS  FRAUD FRAUD_PCT AVG_AMOUNT                                                                                                                                                 
+------------------ -------- ------ --------- ----------                                                                                                                                                 
+0 first payment         924     20      2.16      68.16                                                                                                                                                 
+1 under 10 min       20,450    262      1.28      71.29                                                                                                                                                 
+2 10-59 min          85,063    665      0.78      70.19                                                                                                                                                 
+3 1-24 hours        415,250  1,137      0.27      69.23                                                                                                                                                 
+4 over 1 day         34,028     61      0.18      68.29                                                                                                                                                 
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:50:37                                                                                                                                       
+=== Analysis 3 (running SUM + LAG): fraud loss month by month
+
+MONTH   PAYMENTS FRAUD_CASES    FRAUD_LOSS  RUNNING_LOSS CHANGE_VS_PREV                                                                                                                                 
+------- -------- ----------- ------------- ------------- --------------                                                                                                                                 
+2020-06   30,057         133     73,274.93     73,274.93                                                                                                                                                
+2020-07   85,848         321    158,669.49    231,944.42     +85,394.56                                                                                                                                 
+2020-08   88,758         415    208,785.43    440,729.85     +50,115.94                                                                                                                                 
+2020-09   69,533         340    202,700.99    643,430.84      -6,084.44                                                                                                                                 
+2020-10   69,348         384    195,572.97    839,003.81      -7,128.02                                                                                                                                 
+2020-11   72,635         294    153,182.19    992,186.00     -42,390.78                                                                                                                                 
+2020-12  139,536         258    141,138.68  1,133,324.68     -12,043.51                                                                                                                                 
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:53:27                                                                                                                                       
+=== Analysis 4 (NTILE): risk-score quartiles vs real fraud
+
+QUARTILE  CARDS MIN_SCORE MAX_SCORE PAYMENTS  FRAUD FRAUD_PCT                                                                                                                                           
+-------- ------ --------- --------- -------- ------ ---------                                                                                                                                           
+       1    231      1.82     10.71  111,226  1,214      1.09                                                                                                                                           
+       2    231      1.61      1.82  156,850    456      0.29                                                                                                                                           
+       3    231      1.42      1.61  157,827    319      0.20                                                                                                                                           
+       4    231      0.00      1.41  129,812    156      0.12                                                                                                                                           
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:56:16                                                                                                                                       
+=== Analysis 5 (RATIO_TO_REPORT + RANK): false alarms per rule
+
+RULE_CODE         FLAGS SHARE_PCT TRUE_FRAUD FALSE_ALARMS PRECISION_PCT PRECISION_RANK                                                                                                                  
+--------------- ------- --------- ---------- ------------ ------------- --------------                                                                                                                  
+HIGH_AMOUNT      21,357     93.10      1,421       19,936          6.65              2                                                                                                                  
+LARGE_AMOUNT      1,583      6.90        276        1,307         17.44              1                                                                                                                  
+Screenshot now (Win+PrtScn), then press Enter ...
+

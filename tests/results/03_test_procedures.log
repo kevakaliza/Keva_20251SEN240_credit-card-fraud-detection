@@ -1,0 +1,69 @@
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:24:53                                                                                                                                       
+=== pr_record_flag  (IN x3, OUT flag_id)  on payment 1, reason column length 200                                                                                                                        
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+P01  NORMAL  new flag 23001: status + audit row            OPEN audit=1    OPEN audit=1    PASS                                                                                                         
+P02  EDGE    reason exactly 200 characters                 created         created         PASS                                                                                                         
+P03  EDGE    rule code ' high_amount '                     created         created         PASS                                                                                                         
+P04  INVALID same payment + same rule again                ORA-20011       ORA-20011       PASS                                                                                                         
+             -> ORA-20011: Payment 1 is already flagged by rule NIGHT_ONLINE.                                                                                                                           
+P05  INVALID switched-off rule FAR_FROM_HOME               ORA-20003       ORA-20003       PASS                                                                                                         
+             -> ORA-20003: Rule FAR_FROM_HOME is switched off (is_active = N), so it cannot raise flags.                                                                                                
+P06  INVALID payment 0 does not exist                      ORA-20001       ORA-20001       PASS                                                                                                         
+             -> ORA-20001: Payment (transaction) 0 does not exist.                                                                                                                                      
+P07  INVALID rule NO_SUCH_RULE                             ORA-20002       ORA-20002       PASS                                                                                                         
+             -> ORA-20002: Fraud rule NO_SUCH_RULE does not exist.                                                                                                                                      
+P08  INVALID reason 201 characters                         ORA-20013       ORA-20013       PASS                                                                                                         
+             -> ORA-20013: The flag reason is longer than the FLAG_REASON column allows.                                                                                                                
+P09  INVALID reason NULL                                   ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: Transaction id, rule code and reason are all required to record a flag.                                                                                                      
+--- 9 tests: 9 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:30:29                                                                                                                                       
+=== pr_review_flag  (IN x3, OUT old status)  flags 1, 2, 3                                                                                                                                              
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+P10  NORMAL  confirm flag 1 (OUT + audit)                  OPEN->CONFIRMED OPEN->CONFIRMED PASS                                                                                                         
+P11  EDGE    status in lower case ' dismissed '            DISMISSED       DISMISSED       PASS                                                                                                         
+P12  EDGE    reviewer name exactly 30 characters           CONFIRMED       CONFIRMED       PASS                                                                                                         
+P13  INVALID review flag 1 a second time                   ORA-20005       ORA-20005       PASS                                                                                                         
+             -> ORA-20005: Flag 1 was already reviewed (status CONFIRMED).                                                                                                                              
+P14  INVALID new status OPEN                               ORA-20004       ORA-20004       PASS                                                                                                         
+             -> ORA-20004: Status OPEN is not allowed. A review must set CONFIRMED or DISMISSED.                                                                                                        
+P15  INVALID new status MAYBE                              ORA-20004       ORA-20004       PASS                                                                                                         
+             -> ORA-20004: Status MAYBE is not allowed. A review must set CONFIRMED or DISMISSED.                                                                                                       
+P16  INVALID flag 0 does not exist                         ORA-20006       ORA-20006       PASS                                                                                                         
+             -> ORA-20006: Flag 0 does not exist.                                                                                                                                                       
+P17  INVALID reviewer NULL                                 ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: Flag id, new status and reviewer name are all required.                                                                                                                      
+P18  INVALID reviewer name 31 characters                   ORA-20013       ORA-20013       PASS                                                                                                         
+             -> ORA-20013: The reviewer name is longer than the REVIEWED_BY column allows.                                                                                                              
+--- 9 tests: 9 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:31:44                                                                                                                                       
+=== pr_apply_rules  (IN payment, IN OUT running count)  night payment 555820 = 1500 USD at 02:30, shopping_net                                                                                          
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+P19  NORMAL  counter 10 in -> 10 + new flags               13              13              PASS                                                                                                         
+P20  EDGE    same payment again: no duplicate flags        13              13              PASS                                                                                                         
+P21  EDGE    day grocery payment 1.00: +0 flags            13              13              PASS                                                                                                         
+P22  EDGE    counter NULL in -> counted as 0               0               0               PASS                                                                                                         
+P23  EDGE    LARGE_AMOUNT threshold set to 0.50 in table   1               1               PASS                                                                                                         
+P24  INVALID payment 0 does not exist                      ORA-20001       ORA-20001       PASS                                                                                                         
+             -> ORA-20001: Payment (transaction) 0 does not exist.                                                                                                                                      
+P25  INVALID payment id NULL                               ORA-20012       ORA-20012       PASS                                                                                                         
+             -> ORA-20012: A transaction id is required to check a payment.                                                                                                                             
+--- 7 tests: 7 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+

@@ -1,0 +1,55 @@
+
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:36:19                                                                                                                                       
+=== Rollback 1: review_flags(1, 2, 0) fails on item 3 of 3                                                                                                                                              
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+R01  INVALID batch fails on flag 0 (does not exist)        ORA-20006       ORA-20006       PASS                                                                                                         
+             -> ORA-20006: Batch stopped at item 3 of 3; no flag in the batch was changed. Cause: ORA-20006: Flag 0 does not exist.                                                                     
+R02  EDGE    flags 1 and 2 were reviewed, then undone      OPEN/OPEN       OPEN/OPEN       PASS                                                                                                         
+R03  EDGE    no audit row left behind                      0 new           0 new           PASS                                                                                                         
+R04  EDGE    caller's earlier work kept (SAVEPOINT)        1               1               PASS                                                                                                         
+--- 4 tests: 4 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:37:33                                                                                                                                       
+=== Rollback 2: register_transaction fails part-way (rule TEST_NO_CHECK)                                                                                                                                
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+R05  INVALID payment fails at the 4th rule                 ORA-20002       ORA-20002       PASS                                                                                                         
+             -> ORA-20002: No check is programmed for rule TEST_NO_CHECK.                                                                                                                               
+R06  EDGE    payment row undone                            0 new           0 new           PASS                                                                                                         
+R07  EDGE    its flags (2 or 3) undone                     0 new           0 new           PASS                                                                                                         
+R08  EDGE    their audit rows undone                       0 new           0 new           PASS                                                                                                         
+--- 4 tests: 4 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 18:38:39                                                                                                                                       
+=== Rollback 3: SAVEPOINT a -> review flag 1 -> SAVEPOINT b -> review flag 2                                                                                                                            
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+R09  NORMAL  after both reviews                            CONFIRMED/DISMI CONFIRMED/DISMI PASS                                                                                                         
+R10  EDGE    ROLLBACK TO sp_test_b: only 2nd undone        CONFIRMED/OPEN  CONFIRMED/OPEN  PASS                                                                                                         
+R11  EDGE    ROLLBACK: both undone                         OPEN/OPEN       OPEN/OPEN       PASS                                                                                                         
+--- 3 tests: 3 passed, 0 failed                                                                                                                                                                         
+
+=== Fingerprint: payments/flags/open flags/audit rows/accounts/sum of thresholds
+
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+BEFORE                                   AFTER                                    RESULT                                                                                                                
+---------------------------------------- ---------------------------------------- ------                                                                                                                
+555715/22940/22940/6/924/1004.5          555715/22940/22940/6/924/1004.5          PASS                                                                                                                  
+Screenshot now (Win+PrtScn), then press Enter ...
+
