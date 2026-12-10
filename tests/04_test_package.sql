@@ -12,9 +12,12 @@
 --                screen 2  review_flags + account_risk_band
 --                screen 3  run_daily_scan (explicit cursor, BULK COLLECT, FORALL)
 --              These procedures COMMIT (each is a complete business task).
---              Test payments use payment numbers starting with 'feed' and
---              are deleted at the end (their flags go with them: ON DELETE
---              CASCADE). The daily scan's flags are real results and stay.
+--              The test payments have 3 fixed payment numbers
+--              ('feed' + 28 digits ending 201, 202, 203). Only those exact
+--              numbers are deleted at the end (never a LIKE 'feed%' pattern:
+--              4 real payment numbers also start with 'feed'). Their flags
+--              go with them (ON DELETE CASCADE). The daily scan's flags are
+--              real results and stay.
 --              Output is also written to tests/results/04_test_package.log
 -- ============================================================================
 
@@ -27,7 +30,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL tests/results/04_test_package.log
 
 -- remove test payments left by an earlier run, so the script can be re-run
-DELETE FROM transactions WHERE trans_num LIKE 'feed%';
+DELETE FROM transactions WHERE trans_num IN ('feed' || LPAD('201', 28, '0'), 'feed' || LPAD('202', 28, '0'), 'feed' || LPAD('203', 28, '0'));
 COMMIT;
 
 -- =========================================================== screen 1 (K01-K12)
@@ -112,8 +115,8 @@ BEGIN
     'DECLARE i NUMBER; f PLS_INTEGER; BEGIN fraud_pkg.register_transaction(''feed'' || LPAD(''203'', 28, ''0''), NULL, '
     || v_shop_merchant || ', DATE ''2020-12-31'', 10, i, f); END;');
 
-  SELECT COUNT(*) INTO v_count FROM transactions WHERE trans_num LIKE 'feed%';
-  test_util.check_value('K12', 'EDGE', 'failed calls stored nothing (feed% rows)',
+  SELECT COUNT(*) INTO v_count FROM transactions WHERE trans_num IN ('feed' || LPAD('201', 28, '0'), 'feed' || LPAD('202', 28, '0'), 'feed' || LPAD('203', 28, '0'));
+  test_util.check_value('K12', 'EDGE', 'failed calls stored nothing (test rows)',
                         '2', TO_CHAR(v_count));
   test_util.end_suite;
 END;
@@ -251,10 +254,10 @@ BEGIN
     'DECLARE n PLS_INTEGER; BEGIN fraud_pkg.run_daily_scan(TRUNC(SYSDATE) + 1, n); END;');
 
   -- clean up the register_transaction test payments (their flags cascade)
-  DELETE FROM transactions WHERE trans_num LIKE 'feed%';
+  DELETE FROM transactions WHERE trans_num IN ('feed' || LPAD('201', 28, '0'), 'feed' || LPAD('202', 28, '0'), 'feed' || LPAD('203', 28, '0'));
   COMMIT;
-  SELECT COUNT(*) INTO v_flags FROM transactions WHERE trans_num LIKE 'feed%';
-  test_util.check_value('K27', 'EDGE', 'test payments removed (feed% rows)', '0', TO_CHAR(v_flags));
+  SELECT COUNT(*) INTO v_flags FROM transactions WHERE trans_num IN ('feed' || LPAD('201', 28, '0'), 'feed' || LPAD('202', 28, '0'), 'feed' || LPAD('203', 28, '0'));
+  test_util.check_value('K27', 'EDGE', 'test payments removed (test rows)', '0', TO_CHAR(v_flags));
   test_util.end_suite;
 END;
 /
