@@ -1,0 +1,673 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 10 20:05:08 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\KEVA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_6376_keva_t1_register.trc
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: dv1uvt4uhdvrf Plan Hash: 597520468
+
+SELECT NVL(ROUND(AVG(AMOUNT), 2), 0) 
+FROM
+ TRANSACTIONS WHERE ACCOUNT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.12          0        613          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.13          0        613          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=613 pr=0 pw=0 time=126368 us starts=1)
+       641        641        641   TABLE ACCESS BY INDEX ROWID BATCHED TRANSACTIONS (cr=613 pr=0 pw=0 time=126157 us starts=1 cost=566 size=5409 card=601)
+       641        641        641    INDEX RANGE SCAN IDX_TRANSACTIONS_ACCOUNT_DATETIME (cr=4 pr=0 pw=0 time=559 us starts=1 cost=4 size=0 card=601)(object id 75766)
+
+********************************************************************************
+
+DECLARE
+  v_merchant merchants.merchant_id%TYPE;
+  v_txn_id   transactions.transaction_id%TYPE;
+  v_flags    PLS_INTEGER;
+BEGIN
+  SELECT MIN(m.merchant_id) INTO v_merchant
+  FROM   merchants m JOIN merchant_categories c ON c.category_id = m.category_id
+  WHERE  c.category_code = 'shopping_net';
+  fraud_pkg.register_transaction('cafe' || LPAD('701', 28, '0'), 1, v_merchant,
+                                 DATE '2020-12-31' + 150/1440, 1500, v_txn_id, v_flags);
+  DBMS_OUTPUT.PUT_LINE('T1: payment ' || v_txn_id || ' registered, ' || v_flags || ' flags raised');
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.01          0          0          0           0
+Execute      1      0.02       0.01          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.03       0.02          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  log file sync                                   1        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 81hr5jx1vcjfv Plan Hash: 86891345
+
+SELECT T.ACCOUNT_ID, T.AMOUNT, T.TRANS_DATETIME, MC.CATEGORY_CODE, 
+  SQRT(POWER(T.MERCH_LAT - Z.LATITUDE, 2) + POWER(T.MERCH_LONG - Z.LONGITUDE, 
+  2)) 
+FROM
+ TRANSACTIONS T JOIN MERCHANTS M ON M.MERCHANT_ID = T.MERCHANT_ID JOIN 
+  MERCHANT_CATEGORIES MC ON MC.CATEGORY_ID = M.CATEGORY_ID JOIN ACCOUNTS A ON 
+  A.ACCOUNT_ID = T.ACCOUNT_ID JOIN ZIP_CODES Z ON Z.ZIP_CODE = A.ZIP_CODE 
+  WHERE T.TRANSACTION_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          0          0           0
+Fetch        1      0.00       0.00          0         15          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.02          0         15          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  NESTED LOOPS  (cr=15 pr=0 pw=0 time=1105 us starts=1 cost=7 size=89 card=1)
+         1          1          1   NESTED LOOPS  (cr=13 pr=0 pw=0 time=869 us starts=1 cost=6 size=75 card=1)
+         1          1          1    NESTED LOOPS  (cr=10 pr=0 pw=0 time=328 us starts=1 cost=5 size=57 card=1)
+         1          1          1     NESTED LOOPS  (cr=7 pr=0 pw=0 time=314 us starts=1 cost=4 size=50 card=1)
+         1          1          1      TABLE ACCESS BY INDEX ROWID TRANSACTIONS (cr=4 pr=0 pw=0 time=24 us starts=1 cost=3 size=40 card=1)
+         1          1          1       INDEX UNIQUE SCAN PK_TRANSACTIONS (cr=3 pr=0 pw=0 time=17 us starts=1 cost=2 size=0 card=1)(object id 75736)
+         1          1          1      TABLE ACCESS BY INDEX ROWID ACCOUNTS (cr=3 pr=0 pw=0 time=289 us starts=1 cost=1 size=10 card=1)
+         1          1          1       INDEX UNIQUE SCAN PK_ACCOUNTS (cr=2 pr=0 pw=0 time=3 us starts=1 cost=0 size=0 card=1)(object id 75733)
+         1          1          1     TABLE ACCESS BY INDEX ROWID MERCHANTS (cr=3 pr=0 pw=0 time=13 us starts=1 cost=1 size=7 card=1)
+         1          1          1      INDEX UNIQUE SCAN PK_MERCHANTS (cr=2 pr=0 pw=0 time=9 us starts=1 cost=0 size=0 card=1)(object id 75735)
+         1          1          1    TABLE ACCESS BY INDEX ROWID ZIP_CODES (cr=3 pr=0 pw=0 time=541 us starts=1 cost=1 size=18 card=1)
+         1          1          1     INDEX UNIQUE SCAN PK_ZIP_CODES (cr=2 pr=0 pw=0 time=517 us starts=1 cost=0 size=0 card=1)(object id 75732)
+         1          1          1   TABLE ACCESS BY INDEX ROWID MERCHANT_CATEGORIES (cr=2 pr=0 pw=0 time=231 us starts=1 cost=1 size=14 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_MERCHANT_CATEGORIES (cr=1 pr=0 pw=0 time=226 us starts=1 cost=0 size=0 card=1)(object id 75734)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            3        0.00          0.00
+********************************************************************************
+
+SQL ID: bzpnfc5p0gcbm Plan Hash: 2310965763
+
+INSERT INTO TRANSACTIONS (TRANS_NUM, ACCOUNT_ID, MERCHANT_ID, TRANS_DATETIME, 
+  AMOUNT, MERCH_LAT, MERCH_LONG) 
+VALUES
+ (:B7 , :B6 , :B5 , :B4 , :B3 , :B2 , :B1 ) RETURNING TRANSACTION_ID INTO :O0 
+  
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          1         26           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.02          0          1         26           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  TRANSACTIONS (cr=16 pr=0 pw=0 time=56621 us starts=1)
+         1          1          1   SEQUENCE  SEQ_TRANSACTIONS (cr=0 pr=0 pw=0 time=524 us starts=1)
+
+********************************************************************************
+
+SQL ID: cguy3r139gdhu Plan Hash: 1875570433
+
+INSERT INTO FRAUD_FLAGS (TRANSACTION_ID, RULE_ID, FLAG_REASON) 
+VALUES
+ (:B3 , :B2 , :B1 ) RETURNING FLAG_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.01       0.01          0          1         41           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.02       0.02          0          1         41           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  FRAUD_FLAGS (cr=3 pr=0 pw=0 time=5318 us starts=1)
+         1          1          1   SEQUENCE  SEQ_FRAUD_FLAGS (cr=0 pr=0 pw=0 time=17 us starts=1)
+
+********************************************************************************
+
+SQL ID: 5bzhbyz6zkt16 Plan Hash: 3414915514
+
+SELECT HOLIDAY_NAME 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = TRUNC(:B1 ) AND HOLIDAY_DATE >= TRUNC(:B1 ) 
+  AND HOLIDAY_DATE < ADD_MONTHS(TRUNC(:B1 ), 1)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      4      0.00       0.01          0          0          0           0
+Fetch        4      0.00       0.00          0          4          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.02          0          4          0           0
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  FILTER  (cr=1 pr=0 pw=0 time=42 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 time=31 us starts=1 cost=1 size=131 card=1)
+         0          0          0    INDEX UNIQUE SCAN UQ_HOLIDAYS_HOLIDAY_DATE (cr=1 pr=0 pw=0 time=29 us starts=1 cost=1 size=0 card=1)(object id 76125)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            1        0.00          0.00
+********************************************************************************
+
+SQL ID: 3b1w5rgaj9s0r Plan Hash: 999967706
+
+SELECT MIN(M.MERCHANT_ID) 
+FROM
+ MERCHANTS M JOIN MERCHANT_CATEGORIES C ON C.CATEGORY_ID = M.CATEGORY_ID 
+  WHERE C.CATEGORY_CODE = 'shopping_net'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.01          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          8          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.02          0          8          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=8 pr=0 pw=0 time=2433 us starts=1)
+        50         50         50   NESTED LOOPS  (cr=8 pr=0 pw=0 time=2422 us starts=1 cost=4 size=1050 card=50)
+         1          1          1    TABLE ACCESS BY INDEX ROWID MERCHANT_CATEGORIES (cr=2 pr=0 pw=0 time=692 us starts=1 cost=1 size=14 card=1)
+         1          1          1     INDEX UNIQUE SCAN UQ_MERCHANT_CATEGORIES_CODE (cr=1 pr=0 pw=0 time=660 us starts=1 cost=0 size=0 card=1)(object id 75742)
+        50         50         50    TABLE ACCESS FULL MERCHANTS (cr=6 pr=0 pw=0 time=1724 us starts=1 cost=3 size=350 card=50)
+
+********************************************************************************
+
+SQL ID: 06cqncaxmpjr7 Plan Hash: 3125397567
+
+INSERT INTO DML_AUDIT_LOG (DB_USER, OS_USER, CLIENT_HOST, EFFECTIVE_DATE, 
+  IS_SIMULATED, TABLE_NAME, OPERATION, RESULT, REASON, ROWS_AFFECTED) 
+VALUES
+ (SYS_CONTEXT('USERENV', 'SESSION_USER'), SYS_CONTEXT('USERENV', 'OS_USER'), 
+  SYS_CONTEXT('USERENV', 'HOST'), TRUNC(SECURITY_PKG.EFFECTIVE_DATE), 
+  SECURITY_PKG.IS_SIMULATED, :B5 , :B4 , :B3 , SUBSTR(:B2 , 1, 300), :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      4      0.02       0.01          0          1         42           4
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.02       0.01          0          1         42           4
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  DML_AUDIT_LOG (cr=2 pr=0 pw=0 time=11311 us starts=1)
+         1          1          1   SEQUENCE  SEQ_DML_AUDIT_LOG (cr=1 pr=0 pw=0 time=9736 us starts=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            2        0.00          0.00
+********************************************************************************
+
+SQL ID: 0ykpd92y7ft12 Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE); END;
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.01          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.01       0.01          0          0          0           1
+
+Misses in library cache during parse: 0
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 2r416qyjp98v7 Plan Hash: 3543350059
+
+INSERT INTO AUDIT_LOG (FLAG_ID, ACTION, OLD_STATUS, NEW_STATUS) 
+VALUES
+ (:B3 , :B2 , NULL, :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          1         17           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.01          0          1         17           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=1 pr=0 pw=0 time=1415 us starts=1)
+         1          1          1   SEQUENCE  SEQ_AUDIT_LOG (cr=0 pr=0 pw=0 time=17 us starts=1)
+
+********************************************************************************
+
+SQL ID: 4nyb5q40n737f Plan Hash: 1943777494
+
+SELECT RULE_CODE, RULE_NAME, THRESHOLD_VALUE 
+FROM
+ FRAUD_RULES WHERE IS_ACTIVE = :B1 ORDER BY RULE_ID
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         3          3          3  TABLE ACCESS BY INDEX ROWID FRAUD_RULES (cr=2 pr=0 pw=0 time=67 us starts=1 cost=2 size=144 card=3)
+         4          4          4   INDEX FULL SCAN PK_FRAUD_RULES (cr=1 pr=0 pw=0 time=37 us starts=1 cost=1 size=0 card=4)(object id 75737)
+
+********************************************************************************
+
+SQL ID: bw24zkh5ufx87 Plan Hash: 1030950135
+
+SELECT ACCOUNT_ID 
+FROM
+ ACCOUNTS WHERE ACCOUNT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          4          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          4          0           2
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  INDEX UNIQUE SCAN PK_ACCOUNTS (cr=2 pr=0 pw=0 time=609 us starts=1 cost=1 size=4 card=1)(object id 75733)
+
+********************************************************************************
+
+SQL ID: ggdxxuaamw212 Plan Hash: 0
+
+BEGIN DBMS_SESSION.SESSION_TRACE_DISABLE; END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: cquvb1fguag6d Plan Hash: 767773779
+
+SELECT RULE_ID 
+FROM
+ FRAUD_RULES WHERE RULE_CODE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          6          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.00       0.00          0          6          0           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID FRAUD_RULES (cr=2 pr=0 pw=0 time=240 us starts=1 cost=1 size=16 card=1)
+         1          1          1   INDEX UNIQUE SCAN UQ_FRAUD_RULES_RULE_CODE (cr=1 pr=0 pw=0 time=233 us starts=1 cost=0 size=0 card=1)(object id 75745)
+
+********************************************************************************
+
+SQL ID: 4nf8jjq1qua8h Plan Hash: 2679868823
+
+SELECT TRANSACTION_ID 
+FROM
+ TRANSACTIONS WHERE TRANSACTION_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          9          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.00       0.00          0          9          0           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  INDEX UNIQUE SCAN PK_TRANSACTIONS (cr=3 pr=0 pw=0 time=17 us starts=1 cost=2 size=5 card=1)(object id 75736)
+
+********************************************************************************
+
+SQL ID: du8ng9sjb4fyn Plan Hash: 149779010
+
+SELECT * 
+FROM
+ FRAUD_RULES WHERE RULE_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          6          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.00       0.00          0          6          0           3
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID FRAUD_RULES (cr=2 pr=0 pw=0 time=13 us starts=1 cost=1 size=116 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_FRAUD_RULES (cr=1 pr=0 pw=0 time=8 us starts=1 cost=0 size=0 card=1)(object id 75737)
+
+********************************************************************************
+
+SQL ID: 7fnj6z7aa5sm8 Plan Hash: 3381478181
+
+SELECT MERCHANT_ID 
+FROM
+ MERCHANTS WHERE MERCHANT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  INDEX UNIQUE SCAN PK_MERCHANTS (cr=2 pr=0 pw=0 time=253 us starts=1 cost=1 size=4 card=1)(object id 75735)
+
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      5      0.00       0.00          0          0          5           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.00       0.00          0          0          5           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 5ku0pds5t0pg2 Plan Hash: 0
+
+SAVEPOINT SP_REGISTER_TRANSACTION
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 9chbmc1kr7sns Plan Hash: 0
+
+SAVEPOINT SP_APPLY_RULES
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 9babjv8yq8ru3 Plan Hash: 0
+
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       2        0.00          0.00
+  SQL*Net message from client                     2        0.00          0.00
+********************************************************************************
+
+SQL ID: gk9m3v15y38ty Plan Hash: 0
+
+SAVEPOINT SP_RECORD_FLAG
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.01          0          0          0           0
+Execute      5      0.03       0.03          0          0          0           5
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.04       0.05          0          0          0           5
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 1
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       4        0.00          0.00
+  SQL*Net message from client                     4        0.00          0.00
+  log file sync                                   1        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       58      0.02       0.09          0          0          0           0
+Execute     86      0.07       0.11          0          8        139          15
+Fetch       61      0.00       0.13          0        751          0          59
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      205      0.10       0.34          0        759        139          74
+
+Misses in library cache during parse: 17
+Misses in library cache during execute: 15
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            6        0.00          0.00
+
+   22  user  SQL statements in session.
+    5  internal SQL statements in session.
+   27  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\KEVA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_6376_keva_t1_register.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       1  session in tracefile.
+      22  user  SQL statements in trace file.
+       5  internal SQL statements in trace file.
+      27  SQL statements in trace file.
+      25  unique SQL statements in trace file.
+     528  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

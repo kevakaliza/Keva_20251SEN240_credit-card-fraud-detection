@@ -1,0 +1,120 @@
+Connected.
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_CLERK   2026-12-10 19:57:25                                                                                                                                       
+
+1 row selected.
+
+SQL> -- 1. The clerk may read payments (granted through fraud_clerk_role)
+SQL> SELECT COUNT(*) AS payments_i_can_read FROM keva_admin.transactions;
+
+PAYMENTS_I_CAN_READ                                                                                                                                                                                     
+-------------------                                                                                                                                                                                     
+             555719                                                                                                                                                                                     
+
+1 row selected.
+
+SQL> -- 2. The clerk may insert payments, but only on a weekend that is not a holiday.
+SQL> --    On a weekday this must fail with ORA-20100 and the clear message.
+SQL> INSERT INTO keva_admin.transactions (trans_num, account_id, merchant_id, trans_datetime, amount)
+  2  VALUES ('cafe' || LPAD('604', 28, '0'), 1, 1, SYSDATE - 1, 10);
+INSERT INTO keva_admin.transactions (trans_num, account_id, merchant_id, trans_datetime, amount)
+             *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on TRANSACTIONS is not allowed on Thursday 10 December 2026 (a weekday). Changes are allowed only on weekends that are not public holidays. 
+ORA-06512: at "KEVA_ADMIN.SECURITY_PKG", line 87 
+ORA-06512: at "KEVA_ADMIN.TRG_TRANSACTIONS_DML_RULE", line 11 
+ORA-04088: error during execution of trigger 'KEVA_ADMIN.TRG_TRANSACTIONS_DML_RULE' 
+
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> -- 3. The clerk has no DELETE privilege on fraud_rules: refused by Oracle (ORA-01031)
+SQL> DELETE FROM keva_admin.fraud_rules WHERE rule_code = 'HIGH_AMOUNT';
+DELETE FROM keva_admin.fraud_rules WHERE rule_code = 'HIGH_AMOUNT'
+                       *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> SET ECHO OFF
+Screenshot now (Win+PrtScn), then press Enter ...
+
+Connected.
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_AUDITOR 2026-12-10 19:57:41                                                                                                                                       
+
+1 row selected.
+
+SQL> -- 1. The auditor reads the log: the clerk's attempt is there, with the clerk's name
+SQL> SELECT db_user, TO_CHAR(attempted_at, 'YYYY-MM-DD HH24:MI:SS') AS attempted_at,
+  2  	    table_name, operation, result, reason
+  3  FROM   keva_admin.dml_audit_log
+  4  WHERE  db_user = 'KEVA_CLERK'
+  5  ORDER  BY audit_id DESC FETCH FIRST 3 ROWS ONLY;
+
+DB_USER      ATTEMPTED_AT        TABLE_NAME   OPERAT RESULT  REASON                                                                                                                                     
+------------ ------------------- ------------ ------ ------- ------------------------------------------------------------                                                                               
+KEVA_CLERK   2026-12-10 19:57:25 TRANSACTIONS INSERT DENIED  DENIED: INSERT on TRANSACTIONS is not allowed on Thursday 10                                                                               
+
+1 row selected.
+
+SQL> -- 2. The auditor cannot write or erase the log (ORA-01031 insufficient privileges)
+SQL> INSERT INTO keva_admin.dml_audit_log (db_user, effective_date, table_name, operation, result)
+  2  VALUES ('FAKE', SYSDATE, 'TRANSACTIONS', 'INSERT', 'ALLOWED');
+INSERT INTO keva_admin.dml_audit_log (db_user, effective_date, table_name, operation, result)
+                       *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> DELETE FROM keva_admin.dml_audit_log;
+DELETE FROM keva_admin.dml_audit_log
+                       *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+SQL> -- 3. The auditor has no privilege at all on payments (ORA-00942: Oracle does
+SQL> --    not even reveal that the table exists)
+SQL> INSERT INTO keva_admin.transactions (trans_num, account_id, merchant_id, trans_datetime, amount)
+  2  VALUES ('cafe' || LPAD('605', 28, '0'), 1, 1, SYSDATE - 1, 10);
+INSERT INTO keva_admin.transactions (trans_num, account_id, merchant_id, trans_datetime, amount)
+                       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SET ECHO OFF
+Screenshot now (Win+PrtScn), then press Enter ...
+
+Connected.
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 19:57:48                                                                                                                                       
+=== SQL injection: pr_search_flags (bind variables + DBMS_ASSERT whitelist)                                                                                                                             
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+I01  NORMAL  search status OPEN                            22940           22940           PASS                                                                                                         
+I02  ATTACK  UNSAFE concat: OPEN' OR '1'='1 leaks all      22940           22940           PASS                                                                                                         
+I03  ATTACK  SAFE: same input finds nothing                0               0               PASS                                                                                                         
+I04  ATTACK  SAFE: injection in the rule code              0               0               PASS                                                                                                         
+I05  ATTACK  sort by "flag_id; DROP TABLE holidays"        ORA-20102       ORA-20102       PASS                                                                                                         
+             -> ORA-20102: Sorting by "flag_id; DROP TABLE holidays" is not allowed. Choose FLAG_ID, TRANSACTION_ID, FLAGGED_AT or FLAG_STATUS.                                                         
+I06  ATTACK  sort by a subquery                            ORA-20102       ORA-20102       PASS                                                                                                         
+             -> ORA-20102: Sorting by "(SELECT password FROM dba_users)" is not allowed. Choose FLAG_ID, TRANSACTION_ID, FLAGGED_AT or FLAG_STATUS.                                                     
+I07  ATTACK  sort by a real but not allowed column         ORA-20102       ORA-20102       PASS                                                                                                         
+             -> ORA-20102: Sorting by "FLAG_REASON" is not allowed. Choose FLAG_ID, TRANSACTION_ID, FLAGGED_AT or FLAG_STATUS.                                                                          
+I08  EDGE    allowed column in lower case                  22940           22940           PASS                                                                                                         
+I09  EDGE    HOLIDAYS table still there                    5               5               PASS                                                                                                         
+--- 9 tests: 9 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+

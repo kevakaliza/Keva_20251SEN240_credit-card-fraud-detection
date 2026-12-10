@@ -1,0 +1,108 @@
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 19:56:11                                                                                                                                       
+=== fn_day_status / fn_holiday_name / fn_upcoming_holiday_count on fixed dates                                                                                                                          
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+D01  NORMAL  Thu 2026-12-10                                WEEKDAY         WEEKDAY         PASS                                                                                                         
+D02  NORMAL  Sat 2026-12-12                                ALLOWED         ALLOWED         PASS                                                                                                         
+D03  NORMAL  Sun 2026-12-13                                ALLOWED         ALLOWED         PASS                                                                                                         
+D04  NORMAL  Fri 2026-12-25 Christmas                      HOLIDAY         HOLIDAY         PASS                                                                                                         
+D05  EDGE    Sat 2026-12-26 Boxing Day (weekend)           HOLIDAY         HOLIDAY         PASS                                                                                                         
+D06  EDGE    Sat 2027-01-02 (new year)                     HOLIDAY         HOLIDAY         PASS                                                                                                         
+D07  EDGE    Sat 2026-12-12 at 23:59:59                    ALLOWED         ALLOWED         PASS                                                                                                         
+D08  NORMAL  holiday name of 2026-12-25                    Christmas Day   Christmas Day   PASS                                                                                                         
+D09  EDGE    holidays 2026-11-30 .. 2026-12-29             2               2               PASS                                                                                                         
+D10  EDGE    holidays 2026-12-20 .. 2027-01-19             4               4               PASS                                                                                                         
+D11  EDGE    holidays 2027-01-31 .. 2027-02-27             1               1               PASS                                                                                                         
+D12  INVALID date NULL                                     ORA-20103       ORA-20103       PASS                                                                                                         
+             -> ORA-20103: A date is required to check the day.                                                                                                                                         
+--- 12 tests: 12 passed, 0 failed                                                                                                                                                                       
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 19:56:39                                                                                                                                       
+=== WEEKDAY  Thursday 10 December 2026: every change must be DENIED (-20100)                                                                                                                            
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+W01  INVALID INSERT INTO transactions                      ORA-20100       ORA-20100       PASS                                                                                                         
+             -> ORA-20100: DENIED: INSERT on TRANSACTIONS is not allowed on Thursday 10 December 2026 (a weekday). Changes are allowed only on weekends that                                            
+W02  INVALID UPDATE fraud_rules                            ORA-20100       ORA-20100       PASS                                                                                                         
+             -> ORA-20100: DENIED: UPDATE on FRAUD_RULES is not allowed on Thursday 10 December 2026 (a weekday). Changes are allowed only on weekends that                                             
+W03  INVALID DELETE FROM fraud_flags                       ORA-20100       ORA-20100       PASS                                                                                                         
+             -> ORA-20100: DENIED: DELETE on FRAUD_FLAGS is not allowed on Thursday 10 December 2026 (a weekday). Changes are allowed only on weekends that                                             
+W04  INVALID UPDATE accounts                               ORA-20100       ORA-20100       PASS                                                                                                         
+             -> ORA-20100: DENIED: UPDATE on ACCOUNTS is not allowed on Thursday 10 December 2026 (a weekday). Changes are allowed only on weekends that are                                            
+W05  NORMAL  4 DENIED rows logged with my user name        4               4               PASS                                                                                                         
+W06  EDGE    payments unchanged (insert cancelled)         555719          555719          PASS                                                                                                         
+--- 6 tests: 6 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 19:56:42                                                                                                                                       
+=== WEEKEND Saturday 12 Dec 2026: ALLOWED  |  HOLIDAYS: DENIED (-20101)                                                                                                                                 
+ID   TYPE    TEST CASE                                     EXPECTED        ACTUAL          RESULT                                                                                                       
+E01  NORMAL  Sat: INSERT INTO transactions                 1 row           1 row           PASS                                                                                                         
+E02  NORMAL  Sat: UPDATE fraud_rules                       1 row           1 row           PASS                                                                                                         
+E03  NORMAL  Sat: DELETE FROM transactions                 1 row           1 row           PASS                                                                                                         
+E04  NORMAL  3 ALLOWED rows logged (rows changed)          ALLOWED:1 ALLOW ALLOWED:1 ALLOW PASS                                                                                                         
+H01  INVALID Sat 26 Dec (Boxing Day): INSERT               ORA-20101       ORA-20101       PASS                                                                                                         
+             -> ORA-20101: DENIED: INSERT on TRANSACTIONS is not allowed on Saturday 26 December 2026 because it is a public holiday (Boxing Day).                                                      
+H02  INVALID Fri 25 Dec (Christmas): UPDATE                ORA-20101       ORA-20101       PASS                                                                                                         
+             -> ORA-20101: DENIED: UPDATE on FRAUD_RULES is not allowed on Friday 25 December 2026 because it is a public holiday (Christmas Day).                                                      
+H03  INVALID Sat 2 Jan 2027: DELETE                        ORA-20101       ORA-20101       PASS                                                                                                         
+             -> ORA-20101: DENIED: DELETE on FRAUD_FLAGS is not allowed on Saturday 2 January 2027 because it is a public holiday (Day after New Year's Day)                                            
+C01  EDGE    test date cleared: back to the real date      N               N               PASS                                                                                                         
+--- 8 tests: 8 passed, 0 failed                                                                                                                                                                         
+Screenshot now (Win+PrtScn), then press Enter ...
+
+
+
+PDB                              DB_USER      RUN_AT                                                                                                                                                    
+-------------------------------- ------------ -------------------                                                                                                                                       
+TUE_20251SEN240_KEVA_FRAUD_DB    KEVA_ADMIN   2026-12-10 19:56:44                                                                                                                                       
+=== Q1. The 15 most recent attempts: who, when, which table, what, result
+
+DB_USER      ATTEMPTED_AT        RULE_DAY   SIM TABLE_NAME   OPERAT RESULT    ROWS REASON                                                                                                                                   
+------------ ------------------- ---------- --- ------------ ------ ------- ------ ----------------------------------------------------------------------                                                                   
+KEVA_ADMIN   2026-12-10 19:56:42 2027-01-02 Y   FRAUD_FLAGS  DELETE DENIED         DENIED: DELETE on FRAUD_FLAGS is not allowed on Saturday 2 January 202                                                                   
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-25 Y   FRAUD_RULES  UPDATE DENIED         DENIED: UPDATE on FRAUD_RULES is not allowed on Friday 25 December 202                                                                   
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-26 Y   TRANSACTIONS INSERT DENIED         DENIED: INSERT on TRANSACTIONS is not allowed on Saturday 26 December                                                                    
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-12 Y   TRANSACTIONS DELETE ALLOWED      1 Weekend, not a public holiday: Saturday 12 December 2026                                                                                 
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-12 Y   FRAUD_FLAGS  DELETE ALLOWED      0 Weekend, not a public holiday: Saturday 12 December 2026                                                                                 
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-12 Y   FRAUD_RULES  UPDATE ALLOWED        Weekend, not a public holiday: Saturday 12 December 2026                                                                                 
+KEVA_ADMIN   2026-12-10 19:56:42 2026-12-12 Y   TRANSACTIONS INSERT ALLOWED      1 Weekend, not a public holiday: Saturday 12 December 2026                                                                                 
+KEVA_ADMIN   2026-12-10 19:56:39 2026-12-10 Y   ACCOUNTS     UPDATE DENIED         DENIED: UPDATE on ACCOUNTS is not allowed on Thursday 10 December 2026                                                                   
+KEVA_ADMIN   2026-12-10 19:56:39 2026-12-10 Y   FRAUD_FLAGS  DELETE DENIED         DENIED: DELETE on FRAUD_FLAGS is not allowed on Thursday 10 December 2                                                                   
+KEVA_ADMIN   2026-12-10 19:56:39 2026-12-10 Y   FRAUD_RULES  UPDATE DENIED         DENIED: UPDATE on FRAUD_RULES is not allowed on Thursday 10 December 2                                                                   
+KEVA_ADMIN   2026-12-10 19:56:39 2026-12-10 Y   TRANSACTIONS INSERT DENIED         DENIED: INSERT on TRANSACTIONS is not allowed on Thursday 10 December                                                                    
+=== Q2. Attempts per table and result
+
+TABLE_NAME   RESULT    ATTEMPTS                                                                                                                                                                                             
+------------ ------- ----------                                                                                                                                                                                             
+ACCOUNTS     DENIED           1                                                                                                                                                                                             
+FRAUD_FLAGS  ALLOWED          1                                                                                                                                                                                             
+FRAUD_FLAGS  DENIED           2                                                                                                                                                                                             
+FRAUD_RULES  ALLOWED          1                                                                                                                                                                                             
+FRAUD_RULES  DENIED           2                                                                                                                                                                                             
+TRANSACTIONS ALLOWED          2                                                                                                                                                                                             
+TRANSACTIONS DENIED           2                                                                                                                                                                                             
+=== Q3. Denied attempts per user (who tries to change data when they should not)
+
+DB_USER          DENIED LAST_DENIED                                                                                                                                                                                         
+------------ ---------- ----------------                                                                                                                                                                                    
+KEVA_ADMIN            7 2026-12-10 19:56                                                                                                                                                                                    
+=== Q4. Real decisions vs simulated test dates
+
+SIM RESULT    ATTEMPTS                                                                                                                                                                                                      
+--- ------- ----------                                                                                                                                                                                                      
+Y   ALLOWED          4                                                                                                                                                                                                      
+Y   DENIED           7                                                                                                                                                                                                      
+Screenshot now (Win+PrtScn), then press Enter ...
+
