@@ -48,7 +48,8 @@ The data is simulated, so no real person is included. Names, streets and jobs ar
 |---|---|
 | Modeling tool | draw.io (diagrams.net), BPMN swimlane diagram |
 | Diagram | [docs/business_process/keva.drawio.pdf](docs/business_process/keva.drawio.pdf) |
-| Published link | `<paste the published draw.io link here>` |
+| Published link | [Open the diagram in draw.io](https://viewer.diagrams.net/?highlight=0000ff&nav=1&title=keva.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fkevakaliza%2FKeva_20251SEN240_credit-card-fraud-detection%2Fmain%2Fdocs%2Fbusiness_process%2Fkeva.drawio) |
+| Source file | [docs/business_process/keva.drawio](docs/business_process/keva.drawio) |
 | Explanation | [docs/business_process/business_process_explanation.md](docs/business_process/business_process_explanation.md) |
 
 Lanes: cardholder, merchant, payment processor, bank, fraud detection system and fraud analyst. The system receives the payment, reads the account history, applies the rules and either records the payment as normal or raises a flag. The analyst then confirms or dismisses the flag.

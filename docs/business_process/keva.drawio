@@ -1,0 +1,185 @@
+<mxfile>
+  <diagram name="Page-1" id="ezFGrF7m3DXUxKoRIs0f">
+    <mxGraphModel dx="1297" dy="976" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-1" parent="1" style="swimlane;swimlaneCorners=1;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="480" width="920" x="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-2" parent="1V7Tj3cr7o_8hoUYeqg2-1" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="card holder" vertex="1">
+          <mxGeometry height="120" width="900" x="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-15" parent="1V7Tj3cr7o_8hoUYeqg2-2" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_2;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="start" vertex="1">
+          <mxGeometry height="60" width="70" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-16" parent="1V7Tj3cr7o_8hoUYeqg2-2" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="providing card details" vertex="1">
+          <mxGeometry height="40" width="80" x="165" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-29" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-2" source="1V7Tj3cr7o_8hoUYeqg2-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-4" parent="1V7Tj3cr7o_8hoUYeqg2-1" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="payment processor" vertex="1">
+          <mxGeometry height="120" width="900" x="20" y="120" as="geometry">
+            <mxRectangle height="30" width="460" x="20" y="240" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-18" parent="1V7Tj3cr7o_8hoUYeqg2-4" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="processing and forwrding the payment request" vertex="1">
+          <mxGeometry height="40" width="100" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-32" parent="1V7Tj3cr7o_8hoUYeqg2-1" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="payment processor" vertex="1">
+          <mxGeometry height="120" width="900" x="20" y="240" as="geometry">
+            <mxRectangle height="30" width="460" x="20" y="240" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-17" parent="1V7Tj3cr7o_8hoUYeqg2-32" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="receive payment details" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-3" parent="1V7Tj3cr7o_8hoUYeqg2-1" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="merchant" vertex="1">
+          <mxGeometry height="120" width="900" x="20" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-5" parent="1V7Tj3cr7o_8hoUYeqg2-3" style="swimlane;swimlaneCorners=1;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="120" width="910" x="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-6" parent="1V7Tj3cr7o_8hoUYeqg2-5" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="bamk" vertex="1">
+          <mxGeometry height="120" width="890" x="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-19" parent="1V7Tj3cr7o_8hoUYeqg2-6" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="&lt;font style=&quot;font-size: 9px;&quot;&gt;checking the account nd authorizing the treansaction&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="150.5" x="60" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-30" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-1" source="1V7Tj3cr7o_8hoUYeqg2-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-31" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-1" source="1V7Tj3cr7o_8hoUYeqg2-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-32" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-1" source="1V7Tj3cr7o_8hoUYeqg2-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-11" parent="1" style="swimlane;swimlaneCorners=1;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="240" width="920" x="215" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-12" parent="1V7Tj3cr7o_8hoUYeqg2-11" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="fraud analyst" vertex="1">
+          <mxGeometry height="240" width="900" x="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-6" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="review flagged transaction" vertex="1">
+          <mxGeometry height="80" width="120" x="50" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-12" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.25,0.25,0],[0.5,0,0],[0.75,0.25,0],[1,0.5,0],[0.75,0.75,0],[0.5,1,0],[0.25,0.75,0],[0,0.5,0]];shape=mxgraph.bpmn.gateway2;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=rhombusPerimeter;outlineConnect=0;outline=none;symbol=none;labelPerimeter=1;" value="is the transaction confirmed as fraudulent" vertex="1">
+          <mxGeometry height="70" width="50" x="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-13" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="mark transaction a legitimate" vertex="1">
+          <mxGeometry height="80" width="135" x="138" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-14" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="confirm fraudulent transaction" vertex="1">
+          <mxGeometry height="80" width="120" x="380" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-15" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-12" source="8CmtMaGbo8o7nH9gNEW4-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-38" connectable="0" parent="8CmtMaGbo8o7nH9gNEW4-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="yes&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1179" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-16" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-12" source="8CmtMaGbo8o7nH9gNEW4-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-37" connectable="0" parent="8CmtMaGbo8o7nH9gNEW4-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="no" vertex="1">
+          <mxGeometry relative="1" x="0.6788" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-17" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-12" source="8CmtMaGbo8o7nH9gNEW4-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-18" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="notify bank" vertex="1">
+          <mxGeometry height="80" width="120" x="560" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-21" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-12" source="8CmtMaGbo8o7nH9gNEW4-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-41" parent="1V7Tj3cr7o_8hoUYeqg2-12" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=end;symbol=terminate2;labelPerimeter=1;" value="END" vertex="1">
+          <mxGeometry height="50" width="50" x="630" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-42" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-12" source="8CmtMaGbo8o7nH9gNEW4-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-7" edge="1" parent="1" source="8CmtMaGbo8o7nH9gNEW4-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-8" parent="1" style="swimlane;swimlaneCorners=1;html=1;startSize=20;horizontal=0;" value="fraud dtection system" vertex="1">
+          <mxGeometry height="210" width="890" x="230" y="580" as="geometry">
+            <mxRectangle height="30" width="460" x="20" y="240" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-20" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="rounded=1;whiteSpace=wrap;html=1;" value="receiving transacation data for fraud analysis" vertex="1">
+          <mxGeometry height="50" width="100" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-21" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="retrieve account transction history" vertex="1">
+          <mxGeometry height="50" width="95" x="170" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-25" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-22" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="calculate account risk score" vertex="1">
+          <mxGeometry height="80" width="120" x="300" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-24" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-25" value="">
+          <mxGeometry relative="1" x="0.0909" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="60" />
+              <mxPoint x="595" y="55" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-23" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="evaluate transaction amount against fraud detection rules" vertex="1">
+          <mxGeometry height="80" width="110" x="460" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-3" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-39" connectable="0" parent="8CmtMaGbo8o7nH9gNEW4-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="yes" vertex="1">
+          <mxGeometry relative="1" x="0.2151" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1V7Tj3cr7o_8hoUYeqg2-25" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0.25,0],[0.5,0,0],[0.75,0.25,0],[1,0.5,0],[0.75,0.75,0],[0.5,1,0],[0.25,0.75,0],[0,0.5,0]];shape=mxgraph.bpmn.gateway2;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=rhombusPerimeter;outlineConnect=0;outline=none;symbol=none;labelPerimeter=1;" value="does the transaction meet the suspicious acitivity rules?" vertex="1">
+          <mxGeometry height="80" width="60" x="620" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-1" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="create fraud flag" vertex="1">
+          <mxGeometry height="50" width="110" x="530" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-2" parent="1V7Tj3cr7o_8hoUYeqg2-8" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="record transaction as normal" vertex="1">
+          <mxGeometry height="50" width="110" x="760" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-4" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-40" connectable="0" parent="8CmtMaGbo8o7nH9gNEW4-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="no&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2586" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-27" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-28" edge="1" parent="1V7Tj3cr7o_8hoUYeqg2-8" source="1V7Tj3cr7o_8hoUYeqg2-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-36" edge="1" parent="1" source="1V7Tj3cr7o_8hoUYeqg2-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="1V7Tj3cr7o_8hoUYeqg2-20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-19" parent="1" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=abstract;" value="clear fraud flag" vertex="1">
+          <mxGeometry height="80" width="120" x="550" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-20" edge="1" parent="1" source="8CmtMaGbo8o7nH9gNEW4-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8CmtMaGbo8o7nH9gNEW4-43" edge="1" parent="1" source="8CmtMaGbo8o7nH9gNEW4-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8CmtMaGbo8o7nH9gNEW4-41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
