@@ -13,7 +13,7 @@ Open a Command Prompt **in the repository root**, then run:
 | 2 | SYS | `@database/setup/02_create_user.sql` | Task 2 (keva_admin + DBA, connection test) |
 | 3 | SYS | `exit`, then `sqlplus / as sysdba` and `@database/setup/03_tablespaces.sql` | Task 3 (tablespaces, defaults, quotas) |
 | 4 | SYS | `@database/setup/04_archive_log.sql` | Task 4 (archive log mode). **Local laptop only: restarts the database.** |
-| 5 | keva_admin | `exit`, then `sqlplus keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db` and `@database/setup/05_verify.sql` | Task 6 (verification, spooled to `screenshots/05_verify_output.txt`) |
+| 5 | keva_admin | `exit`, then `sqlplus keva_admin/<your_password>@localhost:1521/tue_20251sen240_keva_fraud_db` and `@database/setup/05_verify.sql` | Task 6 (verification, spooled to `screenshots/05_verify_output.txt`) |
 
 Script 02 ends connected as keva_admin, which is why step 3 reconnects as SYS.
 

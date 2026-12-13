@@ -14,6 +14,9 @@
 --              passwords on a real system.
 -- ============================================================================
 
+-- passwords are typed when the script runs, never stored in the file
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Choose a password for KEVA_ADMIN: ' HIDE
 SET ECHO ON
 SET LINESIZE 200
 
@@ -21,7 +24,7 @@ ALTER SESSION SET CONTAINER = tue_20251sen240_keva_fraud_db;
 SHOW CON_NAME
 
 -- Local user: it exists only inside this PDB (no C## prefix).
-CREATE USER keva_admin IDENTIFIED BY keva;
+CREATE USER keva_admin IDENTIFIED BY "&&admin_password";
 
 GRANT CREATE SESSION TO keva_admin;
 GRANT DBA TO keva_admin;
@@ -33,7 +36,7 @@ GRANT DBA TO keva_admin;
 -- Connection test: connect as the new user to the PDB's own service.
 -- Take the Task 2 screenshot of this output.
 -- ---------------------------------------------------------------------------
-CONNECT keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db
+CONNECT keva_admin/"&&admin_password"@localhost:1521/tue_20251sen240_keva_fraud_db
 
 SHOW CON_NAME
 SHOW USER

@@ -13,6 +13,9 @@
 --              control file uses the relative path data/raw/fraudTest.csv.
 -- ============================================================================
 
+-- the password is typed when the script runs, never stored in the file
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password of KEVA_ADMIN (for SQL*Loader): ' HIDE
 SET ECHO ON
 SET LINESIZE 200
 SHOW CON_NAME
@@ -54,7 +57,7 @@ CREATE TABLE stg_transactions (
 
 -- Run SQL*Loader from inside SQL*Plus (HOST = run a Windows command).
 HOST if not exist database\dml\logs mkdir database\dml\logs
-HOST sqlldr userid=keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db control=database\dml\05_staging_load.ctl log=database\dml\logs\05_staging_load.log
+HOST sqlldr userid=keva_admin/&&admin_password@localhost:1521/tue_20251sen240_keva_fraud_db control=database\dml\05_staging_load.ctl log=database\dml\logs\05_staging_load.log
 
 -- Result of the load. Expected: 555,719 rows (the number of data lines in
 -- the file, see data/dataset_card.md). The log file lists any rejected rows.

@@ -26,10 +26,14 @@
 --   * The triggers and packages run with the owner's (definer's) rights,
 --     so an employee changes data only through tables granted to the role,
 --     and the rule fires for every user, the owner included.
---   Passwords here are for the class demo; a real system would use
+--   Passwords are typed at run time (ACCEPT ... HIDE); a real system would also use
 --   strong passwords and a password profile.
 -- ============================================================================
 
+-- passwords are typed when the script runs, never stored in the file
+SET VERIFY OFF
+ACCEPT clerk_password CHAR PROMPT 'Choose a password for KEVA_CLERK: ' HIDE
+ACCEPT auditor_password CHAR PROMPT 'Choose a password for KEVA_AUDITOR: ' HIDE
 SET ECHO OFF
 SET FEEDBACK ON
 PROMPT === 06 roles and users
@@ -67,8 +71,8 @@ GRANT SELECT ON holidays      TO fraud_auditor_role;
 -- ---------------------------------------------------------------------------
 -- Users
 -- ---------------------------------------------------------------------------
-CREATE USER keva_clerk   IDENTIFIED BY clerk   DEFAULT TABLESPACE fraud_data QUOTA 0 ON fraud_data;
-CREATE USER keva_auditor IDENTIFIED BY auditor DEFAULT TABLESPACE fraud_data QUOTA 0 ON fraud_data;
+CREATE USER keva_clerk   IDENTIFIED BY "&&clerk_password" DEFAULT TABLESPACE fraud_data QUOTA 0 ON fraud_data;
+CREATE USER keva_auditor IDENTIFIED BY "&&auditor_password" DEFAULT TABLESPACE fraud_data QUOTA 0 ON fraud_data;
 
 GRANT CREATE SESSION   TO keva_clerk, keva_auditor;
 GRANT fraud_clerk_role   TO keva_clerk;

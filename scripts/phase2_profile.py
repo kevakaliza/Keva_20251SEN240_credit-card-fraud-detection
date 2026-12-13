@@ -1,4 +1,14 @@
 #!/usr/bin/env python3
+# ============================================================================
+# INSY 8311 - Database Development with PL/SQL | Capstone Phase II
+# Student    : Nyirishema Kaliza Keva
+# Student ID : 20251SEN240
+# Group      : Tuesday (tue)
+# Project    : Credit Card Fraud Detection Rules with Oracle PL/SQL
+# Script     : scripts/phase2_profile.py
+# Purpose    : Profile data/raw/fraudTest.csv and fill the facts, quality
+#              and dependency tables of data/dataset_card.md
+# ============================================================================
 """
 Phase II helper for the Credit Card Fraud Detection project (INSY 8311).
 

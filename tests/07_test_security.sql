@@ -20,6 +20,11 @@
 --              Output is also written to tests/results/07_test_security.log
 -- ============================================================================
 
+-- passwords are typed when the script runs, never stored in the file
+SET VERIFY OFF
+ACCEPT clerk_password CHAR PROMPT 'Password of KEVA_CLERK: ' HIDE
+ACCEPT auditor_password CHAR PROMPT 'Password of KEVA_AUDITOR: ' HIDE
+ACCEPT admin_password CHAR PROMPT 'Password of KEVA_ADMIN: ' HIDE
 SET FEEDBACK ON
 SET VERIFY OFF
 SET LINESIZE 200
@@ -28,7 +33,7 @@ SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 SPOOL tests/results/07_test_security.log
 
 -- =========================================================== screen 1: clerk
-CONNECT keva_clerk/clerk@localhost:1521/tue_20251sen240_keva_fraud_db
+CONNECT keva_clerk/"&&clerk_password"@localhost:1521/tue_20251sen240_keva_fraud_db
 CLEAR SCREEN
 @tests/header.sql
 SET ECHO ON
@@ -45,7 +50,7 @@ SET ECHO OFF
 PAUSE  Screenshot now (Win+PrtScn), then press Enter ...
 
 -- =========================================================== screen 2: auditor
-CONNECT keva_auditor/auditor@localhost:1521/tue_20251sen240_keva_fraud_db
+CONNECT keva_auditor/"&&auditor_password"@localhost:1521/tue_20251sen240_keva_fraud_db
 CLEAR SCREEN
 @tests/header.sql
 COLUMN db_user      FORMAT A12
@@ -73,7 +78,7 @@ SET ECHO OFF
 PAUSE  Screenshot now (Win+PrtScn), then press Enter ...
 
 -- =========================================================== screen 3: SQL injection
-CONNECT keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db
+CONNECT keva_admin/"&&admin_password"@localhost:1521/tue_20251sen240_keva_fraud_db
 SET FEEDBACK OFF
 SET SERVEROUTPUT ON SIZE UNLIMITED FORMAT WRAPPED
 CLEAR SCREEN

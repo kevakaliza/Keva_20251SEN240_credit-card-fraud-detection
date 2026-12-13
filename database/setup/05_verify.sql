@@ -8,7 +8,7 @@
 -- Oracle     : 21c Express Edition (local installation, CDB = XE)
 -- Script     : 05_verify.sql
 -- Run as     : keva_admin, connected to the PDB:
---                sqlplus keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db
+--                sqlplus keva_admin/<your_password>@localhost:1521/tue_20251sen240_keva_fraud_db
 --              Start SQL*Plus from the repository root so the spool file lands
 --              in screenshots/.
 -- Purpose    : Task 6 - verify the PDB, the user, the tablespaces and the

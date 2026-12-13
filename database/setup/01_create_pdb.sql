@@ -12,6 +12,9 @@
 --              Task 5 - set the EM Express HTTPS port for the PDB (5540)
 -- ============================================================================
 
+-- passwords are typed when the script runs, never stored in the file
+SET VERIFY OFF
+ACCEPT pdbadmin_password CHAR PROMPT 'Choose a password for PDBADMIN: ' HIDE
 SET ECHO ON
 SET LINESIZE 200
 SET PAGESIZE 100
@@ -31,7 +34,7 @@ SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS run_time FROM dual;
 -- Oracle 21c XE allows up to 3 user PDBs (XEPDB1 already uses one).
 -- ---------------------------------------------------------------------------
 CREATE PLUGGABLE DATABASE tue_20251sen240_keva_fraud_db
-  ADMIN USER pdbadmin IDENTIFIED BY keva
+  ADMIN USER pdbadmin IDENTIFIED BY "&&pdbadmin_password"
   FILE_NAME_CONVERT = ('PDBSEED', 'TUE_20251SEN240_KEVA_FRAUD_DB',
                        'pdbseed', 'tue_20251sen240_keva_fraud_db');
 

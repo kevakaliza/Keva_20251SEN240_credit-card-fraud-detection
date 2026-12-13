@@ -5,7 +5,7 @@
 
 ```
 cd %USERPROFILE%\Documents\Keva_20251SEN240_credit-card-fraud-detection
-sqlplus keva_admin/keva@localhost:1521/tue_20251sen240_keva_fraud_db
+sqlplus keva_admin/<your_password>@localhost:1521/tue_20251sen240_keva_fraud_db
 ```
 
 ## Run order
